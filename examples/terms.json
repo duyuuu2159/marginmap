@@ -1,0 +1,22 @@
+{
+  "title": "雾港声音档案",
+  "terms": [
+    {"label": "岸听器", "aliases": ["shore receiver"], "sort": "an ting qi", "see_also": ["水听器", "回声"]},
+    {"label": "岸线", "aliases": ["岸边", "bank"], "sort": "an xian"},
+    {"label": "低潮", "aliases": ["low tide"], "sort": "di chao", "see_also": ["退潮"]},
+    {"label": "电池组", "aliases": ["battery bank", "bank"], "sort": "dian chi zu"},
+    {"label": "方格纸", "sort": "fang ge zhi", "see_also": ["听音记录"]},
+    {"label": "航道", "aliases": ["channel"], "sort": "hang dao"},
+    {"label": "回声", "aliases": ["echo"], "sort": "hui sheng", "see_also": ["岸听器"]},
+    {"label": "集市钟", "aliases": ["market bell"], "sort": "ji shi zhong"},
+    {"label": "校准音", "aliases": ["test tone"], "sort": "jiao zhun yin"},
+    {"label": "旧码头", "aliases": ["quay"], "sort": "jiu ma tou"},
+    {"label": "木桩", "aliases": ["tide pole"], "sort": "mu zhuang"},
+    {"label": "水听器", "aliases": ["hydrophone"], "sort": "shui ting qi", "see_also": ["校准音"]},
+    {"label": "听音记录", "aliases": ["field log"], "sort": "ting yin ji lu"},
+    {"label": "退潮", "sort": "tui chao"},
+    {"label": "雾笛", "aliases": ["fog horn"], "sort": "wu di"},
+    {"label": "纸箱", "sort": "zhi xiang"},
+    {"label": "录音标签", "sort": "lu yin biao qian", "see": "听音记录"}
+  ]
+}

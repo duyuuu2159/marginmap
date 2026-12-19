@@ -1,0 +1,9 @@
+{
+  "title": "Notes from the Gate Workshop",
+  "terms": [
+    {"label": "Hinge", "aliases": ["hinges"], "see_also": ["Latch"]},
+    {"label": "Latch"},
+    {"label": "Door"},
+    {"label": "Gate", "see": "Door"}
+  ]
+}
