@@ -12,10 +12,10 @@
 
 ```shell
 python -m pip install .
-marginmap examples/harbour.md examples/terms.json --lang zh -o proof.html
+marginmap examples/harbour.md examples/terms.json -o proof.html
 marginmap examples/harbour.md examples/terms.json -o index.json
 marginmap examples/harbour.md examples/terms.json --check index.json
-marginmap examples/workshop.txt examples/workshop.json --first-page 9 -f text --strict
+marginmap examples/workshop.txt examples/workshop.json --first-page 9 -f text --lang en --strict
 ```
 
 已有安装包时可离线运行 `python -m pip install --no-index 路径/marginmap-0.1.0-py3-none-any.whl`。示例随源码提供，不在 wheel 内。若命令不在 PATH 中，可以用 `python -m marginmap` 替代 `marginmap`。
@@ -35,6 +35,12 @@ Gate    See Door
 Hinge   9–10 · See also Latch
 Latch   10
 ```
+
+## 不打开浏览器，先定位待校页
+
+`marginmap examples/harbour.md examples/terms.json -f text --strict` 会把可排版的两列索引写到标准输出，把两项待校提示写到标准错误。示例中，第 17 页有 2 处歧义命中暂不计入，另有 1 个词条缺少页码；退出 1 表示报告已生成但还要校对。为避免泄露文稿，提示只列页码和计数，详细上下文在 HTML 或 JSON 里。
+
+`--check` 则只复核已有报告，保留脚本使用的 `current`（一致）和 `stale`（已过期）。它不评估是否还有待校项，不能与 `--strict` 或 `--lang` 合用。
 
 ## 书稿格式
 
@@ -77,7 +83,7 @@ Latch   10
 | --- | --- |
 | `-o 路径` | 按 .json、.html/.htm、.txt 推断格式；省略时将 JSON 写到标准输出。 |
 | `-f json\|html\|text` | 明确格式。text 是无表头的两列文本，以制表符分隔。 |
-| `--lang en\|zh` | 界面和交叉引用语言，不翻译原文。 |
+| `--lang en\|zh` | 终端诊断、HTML 校样与交叉引用默认简体中文，`--lang en` 切回英文，不翻译原文。 |
 | `--context N` | 每侧保留 0–240 个码点，默认 42。设为 0 仍保留实际命中文字。 |
 | `--strict` | 若有校对警告，仍生成输出，随后返回 1；默认返回 0。 |
 | `--check 文件.json` | 使用保存的选项只读复建。输出 current（0）或 stale（1）。不可与其他参数组合。 |

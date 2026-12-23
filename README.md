@@ -9,6 +9,10 @@ credit until the editor resolves it.
 
 ![Offline proof with a bilingual term, folio filters and highlighted excerpts](docs/proof-en.png)
 
+CLI proof sheets, cross-references and review hints default to Simplified Chinese.
+Pass `--lang en` for English. JSON and the read-only `--check` status tokens
+(`current` / `stale`) are unchanged; omit `--lang` when running `--check`.
+
 ## Try it with a real manuscript
 
 From this source directory, in a virtual environment:
@@ -18,7 +22,7 @@ python -m pip install .
 marginmap examples/harbour.md examples/terms.json -o proof.html
 marginmap examples/harbour.md examples/terms.json -o index.json
 marginmap examples/harbour.md examples/terms.json --check index.json
-marginmap examples/workshop.txt examples/workshop.json --first-page 9 -f text --strict
+marginmap examples/workshop.txt examples/workshop.json --first-page 9 -f text --lang en --strict
 ```
 
 Or install a built wheel offline: `python -m pip install --no-index path/to/marginmap-0.1.0-py3-none-any.whl`.

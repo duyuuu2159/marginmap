@@ -45,9 +45,43 @@ class CliTests(unittest.TestCase):
         self.source.write_bytes(b"lantern")
         data, err = self.invoke("--strict", "-o", "report.html", "--lang", "zh", rc=1)
         self.assertEqual(data, "")
-        self.assertIn("1 warning", err)
+        self.assertIn("1 项待校", err)
         self.assertIn("未找到页码", (self.root / "report.html").read_text(encoding="utf-8"))
-        self.assertIn("warning", self.invoke()[1])
+        self.assertIn("未找到页码 1 项", self.invoke()[1])
+
+    def test_language_changes_presentation_not_json_or_replay(self):
+        self.terms.write_text('{"terms":[{"label":"灯"},{"label":"光","see":"灯"}]}', encoding="utf-8")
+        self.assertIn("光\t见 灯", self.invoke("-f", "text")[0])
+        self.assertIn("光\tSee 灯", self.invoke("-f", "text", "--lang", "en")[0])
+        self.assertIn("索引校对", self.invoke("-f", "html")[0])
+        self.assertEqual(self.invoke()[0], self.invoke("--lang", "en")[0])
+        self.invoke("-o", "副本.json")
+        self.assertEqual(self.invoke("--check", "副本.json")[0].strip(), "current")
+
+    def test_actionable_review_keeps_manuscript_out_of_stderr(self):
+        self.source.write_text("<!-- page: 17 -->\n秘密正文 灯\n```\n语句", encoding="utf-8")
+        self.terms.write_text('{"terms":[{"label":"甲","aliases":["灯"]},'
+                              '{"label":"乙","aliases":["灯"]}]}', encoding="utf-8")
+        raw, err = self.invoke("--strict", rc=1)
+        self.assertEqual(json.loads(raw)["summary"]["withheld"], 1)
+        self.assertIn("第 17 页，第 3 行", err)
+        self.assertIn("共用别名 1 项（第 17 页）", err)
+        self.assertIn("未找到页码 2 项", err)
+        self.assertNotIn("秘密正文", err)
+        self.assertIn("4 warning(s)", self.invoke("--lang", "en")[1])
+
+    def test_bad_pagination_and_encoding_identify_location(self):
+        self.source.write_text("<!-- page: 12 -->\n灯\n<!-- page: 12 -->", encoding="utf-8")
+        self.assertIn("书稿第 3 行：页码必须严格递增", self.invoke(rc=2)[1])
+        self.source.write_bytes(b"abc\xff")
+        self.assertIn("书稿读取失败：字节偏移 3", self.invoke(rc=2)[1])
+        self.source.write_bytes(b"test")
+        self.terms.write_bytes(b"\xff")
+        self.assertIn("词典读取失败", self.invoke(rc=2)[1])
+
+    def test_bad_dictionary_json_identifies_syntax_error(self):
+        self.terms.write_text('{\n"terms": [\n}', encoding="utf-8")
+        self.assertIn("JSON 格式错误：第 3 行，第 1 列", self.invoke(rc=2)[1])
 
     def test_inferred_text_and_explicit_format(self):
         self.invoke("-o", "press.TXT")
