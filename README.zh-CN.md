@@ -1,3 +1,5 @@
+> **维护地址已变更。** [查看新版源码和文档](https://github.com/duyuuu2159/opensource-lab/blob/main/kits/marginmap/README.zh-CN.md) · 本仓库保留原有版本与提交记录。
+
 # MarginMap · 书后索引校对台
 
 [English](README.md) · Python 3.10 及以上 · MIT · 零运行时依赖

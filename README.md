@@ -1,3 +1,5 @@
+> **Development has moved.** [Open the maintained project](https://github.com/duyuuu2159/opensource-lab/tree/main/kits/marginmap). This repository preserves the original versions and history.
+
 # MarginMap
 
 [简体中文](README.zh-CN.md) · Python 3.10+ · MIT · No runtime dependencies
